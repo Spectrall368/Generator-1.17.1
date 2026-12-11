@@ -48,8 +48,7 @@ public class ${name}Structure extends ${JavaModName}StructureBase {
         super("${registryname}");
     }
 
-    @Override
-    public GenerationStep.Decoration step() {
+    @Override public GenerationStep.Decoration step() {
         return GenerationStep.Decoration.${data.generationStep};
     }
 
@@ -83,8 +82,7 @@ public class ${name}Structure extends ${JavaModName}StructureBase {
 	}
 	</#if>
 
-    @Override
-    public StructureFeatureConfiguration getStructureFeatureConfiguration() {
+    @Override public StructureFeatureConfiguration getStructureFeatureConfiguration() {
         return new StructureFeatureConfiguration(${data.spacing}, ${data.separation}, ${thelper.randompositiveint(registryname)});
     }
 
