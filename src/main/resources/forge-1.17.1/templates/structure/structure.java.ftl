@@ -89,14 +89,12 @@ public class ${name}Structure extends ${JavaModName}StructureBase {
     }
 
     <#if data.terrainAdaptation != "none">
-    @Override
-    public boolean isSurroundedByLand() {
+    @Override public boolean isSurroundedByLand() {
         return true;
     }
 	</#if>
 
-    @Override
-    public ConfiguredStructureFeature<?, ?> configuredFeature() {
+    @Override public ConfiguredStructureFeature<?, ?> configuredFeature() {
         return ${JavaModName}Structures.${REGISTRYNAME}.get().configured(INSTANCE);
     }
 }

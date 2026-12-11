@@ -54,7 +54,7 @@ package ${package}.client.gui;
 			int h = event.getWindow().getGuiScaledHeight();
 	<#else>
 	public static void eventHandler(GuiScreenEvent.DrawScreenEvent.Post event) {
-		if (event.getScreen() instanceof ${data.overlayTarget}) {
+		if (event.getGui() instanceof ${data.overlayTarget}) {
 			int w = event.getGui().width;
 			int h = event.getGui().height;
 	</#if>

@@ -1,1 +1,1 @@
-(Ingredient.of(ItemTags.create(new ResourceLocation("${field$tag?lower_case}"))))
+(Ingredient.of(ItemTags.createOptional(new ResourceLocation("${field$tag?lower_case}"))))
