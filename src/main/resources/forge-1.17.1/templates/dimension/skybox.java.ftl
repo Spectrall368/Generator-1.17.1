@@ -32,7 +32,6 @@
 
 package ${package}.client;
 
-@Mod.EventBusSubscriber(Dist.CLIENT)
 public class ${JavaModName}SkyboxRenderer {
 
 	<#list dimensions as dimension>
@@ -52,32 +51,29 @@ public class ${JavaModName}SkyboxRenderer {
 		</#if>
 	</#list>
 
-	@SubscribeEvent public static void renderSky(RenderLevelStageEvent event) {
+	public static void renderSky(PoseStack posestack, float partialTick) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) return;
-		if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_SKY) return;
 		<#list dimensions as dimension>
 			<#if dimension.enableCustomSkyboxTextures || dimension.enableCustomSunMoonTextures>
 				if (mc.player.level.dimension() == ${dimension.getModElement().getRegistryNameUpper()}) {
 					<#if dimension.enableCustomSkyboxTextures>
-						renderCustomSkybox(event, ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX);
+						renderCustomSkybox(posestack, ${dimension.getModElement().getRegistryNameUpper()}_SKYBOX);
 					</#if>
 					<#if dimension.enableCustomSunMoonTextures>
-						renderCustomSun(event, mc.player.level, ${dimension.getModElement().getRegistryNameUpper()}_SUN);
-						renderCustomMoon(event, mc.player.level, ${dimension.getModElement().getRegistryNameUpper()}_MOON);
+						renderCustomSun(posestack, partialTick, mc.player.level, ${dimension.getModElement().getRegistryNameUpper()}_SUN);
+						renderCustomMoon(posestack, partialTick, mc.player.level, ${dimension.getModElement().getRegistryNameUpper()}_MOON);
 					</#if>
 				}
 			</#if>
 		</#list>
 	}
 
-	public static void renderCustomSun(RenderLevelStageEvent event, Level level, ResourceLocation texture) {
-		PoseStack posestack = event.getPoseStack();
+	public static void renderCustomSun(PoseStack posestack, float partialTick, Level level, ResourceLocation texture) {
 		posestack.pushPose();
 		GlStateManager._enableBlend();
 		RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
 		GlStateManager._depthMask(false);
-		float partialTick = event.getPartialTick();
 		float f11 = 1.0F - level.getRainLevel(partialTick);
 		RenderSystem.setShaderColor(1, 1, 1, f11);
 		posestack.mulPose(Vector3f.YP.rotationDegrees(-90.0F));
@@ -101,13 +97,11 @@ public class ${JavaModName}SkyboxRenderer {
 		posestack.popPose();
 	}
 
-	public static void renderCustomMoon(RenderLevelStageEvent event, Level level, ResourceLocation texture) {
-		PoseStack posestack = event.getPoseStack();
+	public static void renderCustomMoon(PoseStack posestack, float partialTick, Level level, ResourceLocation texture) {
 		posestack.pushPose();
 		GlStateManager._enableBlend();
 		RenderSystem.blendFuncSeparate(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE, GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
 		GlStateManager._depthMask(false);
-		float partialTick = event.getPartialTick();
 		float f11 = 1.0F - level.getRainLevel(partialTick);
 		RenderSystem.setShaderColor(1, 1, 1, f11);
 		posestack.mulPose(Vector3f.YP.rotationDegrees(-90.0F));
@@ -138,8 +132,7 @@ public class ${JavaModName}SkyboxRenderer {
 		posestack.popPose();
 	}
 
-	public static void renderCustomSkybox(RenderLevelStageEvent event, ResourceLocation texture) {
-		PoseStack poseStack = event.getPoseStack();
+	public static void renderCustomSkybox(PoseStack poseStack, ResourceLocation texture) {
 		poseStack.pushPose();
 		GlStateManager._enableBlend();
 		RenderSystem.defaultBlendFunc();

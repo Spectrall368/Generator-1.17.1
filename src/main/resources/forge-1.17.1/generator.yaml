@@ -100,6 +100,7 @@ base_templates:
     writer: json
     condition_any:
       - "${w.getGElementsOfType('block')?filter(e -> e.isSign())?size != 0}"
+      - "${w.getGElementsOfType('dimension')?filter(e -> e.enableCustomSkyboxTextures || e.enableCustomSunMoonTextures)?size != 0}"
     name: "@RESROOT/@modid.mixins.json"
   - template: elementinits/dispensebehaviors.java.ftl
     name: "@SRCROOT/@BASEPACKAGEPATH/init/@JavaModNameDispenseBehaviors.java"
