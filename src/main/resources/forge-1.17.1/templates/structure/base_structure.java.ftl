@@ -31,7 +31,7 @@
 <#-- @formatter:off -->
 package ${package}.world.structures;
 
-public class ${JavaModName}StructureBase extends StructureFeature<StructureConfiguration> {
+public abstract class ${JavaModName}StructureBase extends StructureFeature<StructureConfiguration> {
     private final String startPool;
 
     public ${JavaModName}StructureBase(String startPool) {
@@ -39,10 +39,11 @@ public class ${JavaModName}StructureBase extends StructureFeature<StructureConfi
         this.startPool = startPool;
     }
 
-    @Override
-    public GenerationStep.Decoration step() {
-        return null;
-    }
+    public abstract GenerationStep.Decoration step();
+
+    public abstract StructureFeatureConfiguration getStructureFeatureConfiguration();
+
+    public abstract ConfiguredStructureFeature<?, ?> configuredFeature();
 
     public Set<ResourceLocation> getBiomes() {
         return null;
@@ -52,16 +53,8 @@ public class ${JavaModName}StructureBase extends StructureFeature<StructureConfi
         return null;
     }
 
-    public StructureFeatureConfiguration getStructureFeatureConfiguration() {
-        return null;
-    }
-
     public boolean isSurroundedByLand() {
         return false;
-    }
-
-    public ConfiguredStructureFeature<?, ?> configuredFeature() {
-        return null;
     }
 
     @Override

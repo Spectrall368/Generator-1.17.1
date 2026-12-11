@@ -931,7 +931,8 @@ public class ${name}Entity extends ${extendsClass} <#if interfaces?size gt 0>imp
 					}
 					<#else>
 					(entityType, world, reason, pos, random) ->
-							(world.getBlockState(pos).is(Blocks.WATER) && world.getBlockState(pos.above()).is(Blocks.WATER))
+						world.getBlockState(pos).is(Blocks.WATER) &&
+						world.getBlockState(pos.above()).is(Blocks.WATER)
 					</#if>
 			);
 			<#elseif data.mobSpawningType.getUnmappedValue() == "undergroundWaterCreature">
