@@ -26,5 +26,9 @@ public-f net.minecraft.world.level.levelgen.StructureSettings f_64580_ # DEFAULT
 public-f net.minecraft.world.level.levelgen.StructureSettings f_64582_ # structureConfig
 </#if>
 
+<#if w.hasElementsOfType("armor")>
+public net.minecraft.world.item.ArmorItem f_40380_ # ARMOR_MODIFIER_UUID_PER_SLOT
+</#if>
+
 # Start of user code block custom ATs
 # End of user code block custom ATs
